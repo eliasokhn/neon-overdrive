@@ -1,0 +1,12 @@
+# Render Blueprint: one web service runs the game server AND serves the client.
+services:
+  - type: web
+    name: neon-overdrive
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
